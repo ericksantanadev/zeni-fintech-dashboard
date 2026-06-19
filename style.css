@@ -1,0 +1,135 @@
+/* ============================================
+   Zeni — Resumo Mensal
+   Estilos complementares ao Tailwind CSS
+   ============================================ */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Esconde a barra de rolagem dos chips de mês, mantendo a rolagem funcional */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Barra do limite mensal — degradê azul (fintech) */
+.bar-limite {
+  background: linear-gradient(90deg, #3B9EF5 0%, #22D3EE 100%);
+}
+
+/* Barras do gráfico semanal */
+.bar-roxo {
+  background: linear-gradient(180deg, #818CF8 0%, #6366F1 100%);
+}
+.bar-ciano {
+  background: linear-gradient(180deg, #22D3EE 0%, #0EA5E9 100%);
+}
+
+/* Barras de progresso por categoria */
+.bar-cat-ciano    { background-color: #22D3EE; }
+.bar-cat-amarelo  { background-color: #FACC15; }
+.bar-cat-verde    { background-color: #4ADE80; }
+.bar-cat-vermelho { background-color: #F87171; }
+.bar-cat-roxo     { background-color: #A78BFA; }
+.bar-cat-cinza    { background-color: #94A3B8; }
+
+/* Foco visível para acessibilidade (teclado) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3B9EF5;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Transição suave para hover em geral */
+a, button {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Cards de KPI com leve elevação e sombra ao passar o mouse (feedback visual) */
+.kpi-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: #3B9EF5;
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.4);
+}
+
+/* Itens do menu lateral — transição suave ao passar o mouse, sensação de app nativo */
+aside nav a {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Ícone decorativo nos cards de KPI */
+.kpi-icon {
+  font-size: 1.35rem;
+  opacity: 0.85;
+}
+
+/* Badge da logo com gradiente sutil */
+.logo-badge {
+  background: linear-gradient(135deg, #3B9EF5 0%, #2563EB 100%);
+}
+
+/* Avatar do usuário com gradiente sutil */
+.avatar-badge {
+  background: linear-gradient(135deg, #3B9EF5 0%, #6366F1 100%);
+}
+
+/* Item ativo do menu lateral — barra de destaque à esquerda */
+.nav-active {
+  position: relative;
+  border-left: 3px solid #3B9EF5;
+  padding-left: calc(0.75rem - 3px);
+}
+
+/* Bolinhas coloridas que identificam cada categoria de gasto */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-ciano    { background-color: #22D3EE; }
+.dot-amarelo  { background-color: #FACC15; }
+.dot-verde    { background-color: #4ADE80; }
+.dot-vermelho { background-color: #F87171; }
+.dot-roxo     { background-color: #A78BFA; }
+.dot-cinza    { background-color: #94A3B8; }
+
+/* Cartão digital — visual de cartão de crédito do Zeni */
+.zeni-card {
+  background: linear-gradient(135deg, #1E3A8A 0%, #3B9EF5 50%, #22D3EE 100%);
+  box-shadow: 0 8px 24px -8px rgba(59, 158, 245, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.zeni-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -8px rgba(59, 158, 245, 0.55);
+}
+/* Padrão decorativo sutil de círculos no fundo do cartão */
+.zeni-card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.zeni-card::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  right: 40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}

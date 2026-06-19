@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeni — Resumo Mensal</title>
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonte -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS próprio -->
+<link rel="stylesheet" href="style.css">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        },
+        colors: {
+          'zeni-bg': '#0B0F1A',
+          'zeni-panel': '#111726',
+          'zeni-panel-light': '#161E30',
+          'zeni-border': '#1F2A3D',
+          'zeni-blue': '#3B9EF5',
+          'zeni-cyan': '#22D3EE',
+        }
+      }
+    }
+  }
+</script>
+</head>
+
+<body class="bg-zeni-bg text-slate-200 font-sans min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- ===================== SIDEBAR (desktop) ===================== -->
+    <aside class="hidden md:flex md:w-64 flex-col bg-zeni-panel border-r border-zeni-border px-4 py-6 shrink-0">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5 px-2 mb-8">
+        <div class="w-9 h-9 rounded-lg logo-badge flex items-center justify-center font-bold text-white text-base shadow-lg">⬢</div>
+        <div class="leading-none">
+          <p class="text-xl font-bold text-white">Zeni</p>
+          <p class="text-[10px] text-slate-500 tracking-wide">Smart Finance</p>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 space-y-6">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2 mb-2">Principal</p>
+          <ul class="space-y-1 text-sm">
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">▦</span> Dashboard
+            </a></li>
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">+</span> Registrar Gasto
+            </a></li>
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">≡</span> Lista de Gastos
+            </a></li>
+            <li><a href="#" class="nav-active flex items-center gap-3 px-3 py-2 rounded-lg bg-zeni-panel-light text-white font-medium">
+              <span aria-hidden="true">◎</span> Resumo Mensal
+            </a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2 mb-2">Planejamento</p>
+          <ul class="space-y-1 text-sm">
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">◉</span> Minha Meta
+            </a></li>
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">▤</span> Distribuição
+            </a></li>
+            <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-zeni-panel-light hover:text-white transition">
+              <span aria-hidden="true">⚡</span> Alertas
+            </a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- User -->
+      <div class="flex items-center gap-3 px-2 pt-4 border-t border-zeni-border">
+        <div class="w-9 h-9 rounded-full avatar-badge flex items-center justify-center text-white font-semibold text-sm">E</div>
+        <div class="text-sm">
+          <p class="text-white font-medium leading-tight">Erick Santana</p>
+          <p class="text-slate-500 text-xs leading-tight">Conta Pessoal</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Topbar mobile -->
+      <header class="md:hidden flex items-center justify-between bg-zeni-panel border-b border-zeni-border px-4 py-3 sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg logo-badge flex items-center justify-center font-bold text-white text-sm">⬢</div>
+          <span class="text-lg font-bold text-white">Zeni</span>
+        </div>
+        <div class="w-8 h-8 rounded-full avatar-badge flex items-center justify-center text-white font-semibold text-xs">E</div>
+      </header>
+
+      <!-- Topbar desktop -->
+      <header class="hidden md:flex items-center justify-between gap-4 bg-zeni-panel border-b border-zeni-border px-6 py-3 sticky top-0 z-10">
+        <div class="relative w-full max-w-xs">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm" aria-hidden="true">🔍</span>
+          <input type="text" placeholder="Pesquisar..." class="w-full bg-zeni-panel-light border border-zeni-border rounded-full pl-9 pr-4 py-2 text-sm text-slate-300 placeholder:text-slate-500 focus:outline-none focus:border-zeni-blue transition" />
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button class="w-9 h-9 flex items-center justify-center rounded-full text-slate-400 hover:bg-zeni-panel-light hover:text-white transition relative" aria-label="Notificações">
+            <span aria-hidden="true">🔔</span>
+            <span class="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-red-400"></span>
+          </button>
+          <button class="w-9 h-9 flex items-center justify-center rounded-full text-slate-400 hover:bg-zeni-panel-light hover:text-white transition" aria-label="Configurações">
+            <span aria-hidden="true">⚙️</span>
+          </button>
+          <div class="flex items-center gap-2 pl-2 border-l border-zeni-border">
+            <div class="w-8 h-8 rounded-full avatar-badge flex items-center justify-center text-white font-semibold text-xs">E</div>
+            <span class="text-sm text-slate-300 font-medium">Erick</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-8">
+
+        <!-- Cabeçalho da página -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h1 class="text-2xl font-bold text-white">Resumo Mensal</h1>
+            <p class="text-sm text-slate-500 mt-1">
+              <span class="text-slate-500">Dashboard</span>
+              <span class="mx-1">/</span>
+              <span class="text-zeni-blue">Resumo Mensal</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-zeni-panel border border-zeni-border rounded-full px-2 py-1.5">
+            <button class="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:bg-zeni-panel-light hover:text-white transition" aria-label="Mês anterior">‹</button>
+            <span class="text-sm font-semibold text-white px-2">Abril 2026</span>
+            <button class="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:bg-zeni-panel-light hover:text-white transition" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+
+        <!-- Seletor de meses (chips) -->
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6 -mx-1 px-1 scrollbar-hide">
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Jan</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Fev</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Mar</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-zeni-blue text-white">Abr</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Mai</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Jun</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Jul</button>
+          <button class="shrink-0 px-4 py-1.5 rounded-full text-sm text-slate-400 hover:text-white hover:bg-zeni-panel-light transition">Ago</button>
+        </div>
+
+        <!-- Cards de KPI -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+
+          <div class="kpi-card bg-zeni-panel border border-zeni-border rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Gasto</p>
+              <span class="kpi-icon" aria-hidden="true">💰</span>
+            </div>
+            <p class="text-2xl font-bold text-white mt-2">R$ 3.847</p>
+            <p class="text-xs text-red-400 mt-1 flex items-center gap-1">↑ 12% vs março</p>
+          </div>
+
+          <div class="kpi-card bg-zeni-panel border border-zeni-border rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Registros</p>
+              <span class="kpi-icon" aria-hidden="true">📈</span>
+            </div>
+            <p class="text-2xl font-bold text-white mt-2">24</p>
+            <p class="text-xs text-emerald-400 mt-1 flex items-center gap-1">↓ 3 vs março</p>
+          </div>
+
+          <div class="kpi-card bg-zeni-panel border border-zeni-border rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Média por Dia</p>
+              <span class="kpi-icon" aria-hidden="true">📊</span>
+            </div>
+            <p class="text-2xl font-bold text-white mt-2">R$ 175</p>
+            <p class="text-xs text-red-400 mt-1 flex items-center gap-1">↑ 8% vs março</p>
+          </div>
+
+          <div class="kpi-card bg-zeni-panel border border-zeni-border rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Limite Mensal</p>
+              <span class="kpi-icon" aria-hidden="true">🎯</span>
+            </div>
+            <div class="flex items-baseline justify-between mt-2">
+              <p class="text-2xl font-bold text-amber-400">R$ 3.847</p>
+              <span class="text-xs text-slate-500">de R$ 5.000</span>
+            </div>
+            <div class="w-full h-1.5 bg-zeni-border rounded-full mt-2 overflow-hidden">
+              <div class="h-full rounded-full bar-limite" style="width:77%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">77% utilizado · R$ 1.153 restantes</p>
+          </div>
+        </div>
+
+        <!-- Cartão digital + Gráfico + Categorias -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+          <!-- Cartão digital -->
+          <div class="lg:col-span-1 zeni-card rounded-2xl p-6 flex flex-col justify-between min-h-[200px] relative overflow-hidden">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="text-white font-bold text-lg tracking-wide">Zeni</span>
+              <span class="w-8 h-6 rounded bg-white/15"></span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-white text-lg tracking-[0.2em] font-medium mb-4">•••• •••• •••• 4589</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-white/60 uppercase tracking-wide">Titular</p>
+                  <p class="text-sm text-white font-medium">Erick Santana</p>
+                </div>
+                <span class="text-white font-bold italic text-lg">VISA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gastos por semana -->
+          <div class="lg:col-span-1 bg-zeni-panel border border-zeni-border rounded-xl p-5">
+            <h2 class="text-sm font-semibold text-white mb-6">Gastos por Semana — Abril 2026</h2>
+
+            <div class="flex items-end justify-between gap-3 h-48" role="img" aria-label="Gráfico de barras com gastos semanais de abril de 2026">
+              <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                <span class="text-xs text-slate-400 font-medium">R$ 780</span>
+                <div class="w-full max-w-10 rounded-t-md bar-roxo" style="height:32%"></div>
+                <span class="text-xs text-slate-500 mt-1">Semana 1</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                <span class="text-xs text-slate-400 font-medium">R$ 1.240</span>
+                <div class="w-full max-w-10 rounded-t-md bar-ciano" style="height:51%"></div>
+                <span class="text-xs text-slate-500 mt-1">Semana 2</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                <span class="text-xs text-slate-400 font-medium">R$ 920</span>
+                <div class="w-full max-w-10 rounded-t-md bar-roxo" style="height:38%"></div>
+                <span class="text-xs text-slate-500 mt-1">Semana 3</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                <span class="text-xs text-slate-400 font-medium">R$ 907</span>
+                <div class="w-full max-w-10 rounded-t-md bar-roxo" style="height:37%"></div>
+                <span class="text-xs text-slate-500 mt-1">Semana 4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gastos por categoria -->
+          <div class="lg:col-span-1 bg-zeni-panel border border-zeni-border rounded-xl p-5">
+            <h2 class="text-sm font-semibold text-white mb-5">Gastos por Categoria</h2>
+
+            <ul class="space-y-4">
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-ciano" aria-hidden="true"></span> Moradia</span>
+                  <span class="text-sm font-semibold text-white">R$ 1.890</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-ciano" style="width:100%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-amarelo" aria-hidden="true"></span> Alimentação</span>
+                  <span class="text-sm font-semibold text-white">R$ 870</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-amarelo" style="width:46%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-verde" aria-hidden="true"></span> Transporte</span>
+                  <span class="text-sm font-semibold text-white">R$ 540</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-verde" style="width:29%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-vermelho" aria-hidden="true"></span> Saúde</span>
+                  <span class="text-sm font-semibold text-white">R$ 380</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-vermelho" style="width:20%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-roxo" aria-hidden="true"></span> Lazer</span>
+                  <span class="text-sm font-semibold text-white">R$ 260</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-roxo" style="width:14%"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="flex items-center gap-2 text-sm text-slate-200"><span class="dot dot-cinza" aria-hidden="true"></span> Outros</span>
+                  <span class="text-sm font-semibold text-white">R$ 707</span>
+                </div>
+                <div class="w-full h-1.5 bg-zeni-border rounded-full overflow-hidden">
+                  <div class="h-full rounded-full bar-cat-cinza" style="width:37%"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== NAV INFERIOR (mobile) ===================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-zeni-panel border-t border-zeni-border flex items-center justify-around py-2 z-20">
+    <a href="#" class="flex flex-col items-center gap-0.5 px-3 py-1 text-slate-500">
+      <span class="text-lg" aria-hidden="true">▦</span>
+      <span class="text-[10px]">Dashboard</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 px-3 py-1 text-slate-500">
+      <span class="text-lg" aria-hidden="true">≡</span>
+      <span class="text-[10px]">Gastos</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 px-3 py-1 -mt-5">
+      <span class="w-11 h-11 rounded-full bg-zeni-blue flex items-center justify-center text-white text-xl shadow-lg" aria-hidden="true">+</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 px-3 py-1 text-zeni-blue">
+      <span class="text-lg" aria-hidden="true">◎</span>
+      <span class="text-[10px] font-medium">Resumo</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 px-3 py-1 text-slate-500">
+      <span class="text-lg" aria-hidden="true">⚡</span>
+      <span class="text-[10px]">Alertas</span>
+    </a>
+  </nav>
+
+</body>
+</html>
